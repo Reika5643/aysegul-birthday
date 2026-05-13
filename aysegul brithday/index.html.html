@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayşegül 💖 GOD TIER CINEMATIC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background:black;
+  overflow:hidden;
+  color:white;
+}
+
+/* CINEMATIC BACKGROUND */
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top,#1a1a2e,#000);
+  z-index:-3;
+}
+
+.bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(white 1px,transparent 1px);
+  background-size:70px 70px;
+  opacity:.12;
+  animation:move 90s linear infinite;
+}
+
+@keyframes move{
+  from{transform:translateY(0);}
+  to{transform:translateY(-1200px);}
+}
+
+/* CINEMATIC FLASH */
+.flash{
+  position:fixed;
+  inset:0;
+  background:white;
+  opacity:0;
+  pointer-events:none;
+  z-index:999;
+}
+
+/* SCENES */
+.scene{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  opacity:0;
+  transition:1.2s ease;
+  transform:scale(1.05);
+  padding:20px;
+}
+
+.scene.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* TEXT */
+h1{
+  font-size:2.6rem;
+  color:#ff4fa3;
+  text-shadow:0 0 30px #ff4fa3;
+  letter-spacing:1px;
+}
+
+p{
+  margin-top:15px;
+  max-width:650px;
+  opacity:.85;
+  line-height:1.6;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:25px;
+  padding:12px 30px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(45deg,#ff4fa3,#ff89d0);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 25px #ff4fa3;
+  transition:.3s;
+}
+
+.btn:hover{transform:scale(1.1);}
+
+/* FLOAT */
+.float{
+  position:fixed;
+  font-size:22px;
+  animation:up 6s linear infinite;
+  opacity:.7;
+}
+
+@keyframes up{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:black;
+  z-index:9999;
+}
+
+#intro h1{
+  color:#ff4fa3;
+  text-shadow:0 0 35px #ff4fa3;
+}
+
+#intro button{
+  margin-top:20px;
+  padding:15px 40px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(45deg,#ff4fa3,#ff9ad8);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 30px #ff4fa3;
+}
+
+/* FINAL MESSAGE */
+#msg{
+  display:none;
+  margin-top:20px;
+  padding:20px;
+  border-radius:20px;
+  background:rgba(255,255,255,.08);
+  animation:fade 1s ease;
+}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="flash" id="flash"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>🎬 AYŞEGÜL BIRTHDAY EXPERIENCE</h1>
+  <button onclick="start()">START CINEMATIC ▶</button>
+</div>
+
+<!-- SCENE 1 -->
+<div class="scene active" id="s1">
+  <h1>💌 SIGNAL RECEIVED</h1>
+  <p>Bir doğum günü mesajı başlatılıyor...</p>
+  <button class="btn" onclick="next(2)">CONTINUE</button>
+</div>
+
+<!-- SCENE 2 -->
+<div class="scene" id="s2">
+  <h1>🎬 OPENING SEQUENCE</h1>
+  <p>Ayşegül için özel sahne yükleniyor...</p>
+  <button class="btn" onclick="next(3)">CONTINUE</button>
+</div>
+
+<!-- SCENE 3 -->
+<div class="scene" id="s3">
+  <h1>🎉 HAPPY BIRTHDAY</h1>
+  <p>Bugün sahne senin. Tüm yıldızlar senin için parlıyor ✨</p>
+  <button class="btn" onclick="next(4)">FINAL SCENE</button>
+</div>
+
+<!-- SCENE 4 -->
+<div class="scene" id="s4">
+  <h1>💖 AYŞEGÜL</h1>
+  <p>Bu dünya senin varlığınla daha güzel.</p>
+
+  <button class="btn" onclick="unlock()">🔓 SECRET MESSAGE</button>
+
+  <div id="msg">
+    🌸 İyi ki doğdun<br>
+    🌸 İyi ki varsın<br>
+    🌸 Bu sahne senin 💖
+  </div>
+</div>
+
+<!-- AUDIO (ELECTRO GUITAR CINEMATIC) -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/01/audio_7d9a7f3f2b.mp3?filename=epic-cinematic-rock-145706.mp3">
+</audio>
+
+<script>
+let current=1;
+
+/* cinematic flash */
+function flash(){
+let f=document.getElementById("flash");
+f.style.opacity=1;
+setTimeout(()=>f.style.opacity=0,150);
+}
+
+/* START */
+function start(){
+document.getElementById("intro").style.display="none";
+document.getElementById("music").play();
+flash();
+}
+
+/* SCENES */
+function next(n){
+document.getElementById("s"+current).classList.remove("active");
+current=n;
+document.getElementById("s"+current).classList.add("active");
+flash();
+}
+
+/* SECRET */
+function unlock(){
+document.getElementById("msg").style.display="block";
+flash();
+}
+
+/* FLOATING EFFECT */
+setInterval(()=>{
+let e=document.createElement("div");
+e.classList.add("float");
+e.innerHTML=["💖","✨","🌸","🎂","🎸"][Math.floor(Math.random()*5)];
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(3+Math.random()*4)+"s";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),7000);
+},160);
+</script>
+
+</body>
+</html>
